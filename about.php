@@ -1,10 +1,9 @@
 <?php
-// Thông tin cá nhân (Điền thông tin thật của bạn)
-$hoTen = "Nguyễn Văn A";
-$mssv = "20210001";
-$lop = "CNTT-K66";
 
-// Danh sách các dự án đã làm (trong đó có dự án Lập trình Web hiện tại)
+$hoTen = "Lê Thị Thanh Huyền";
+$mssv = "225002000";
+$lop = "CNTTD2025A";
+
 $duAn = [
     [
         "ten" => "Chủ đề 6: Hệ Thống Quản Lý Sự Kiện / Câu Lạc Bộ Sinh Viên (Dự án Lập trình Web)",
