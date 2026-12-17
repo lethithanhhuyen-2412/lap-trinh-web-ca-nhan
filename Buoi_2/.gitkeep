@@ -1,0 +1,110 @@
+<?php
+// 1. Hàm tính điểm tổng kết
+function tinhDiem($a11, $a12, $a2) {
+    return $a11 * 0.3 + $a12 * 0.3 + $a2 * 0.4;
+}
+
+// 2. Hàm phân loại
+function phanLoai($diem) {
+    if ($diem >= 8) {
+        return "Giỏi";
+    } elseif ($diem >= 6.5) {
+        return "Khá";
+    } elseif ($diem >= 5) {
+        return "Trung bình";
+    } else {
+        return "Yếu";
+    }
+}
+
+// 3. Mảng 5 sinh viên
+$sinhVien = [
+    ["name" => "Nguyễn Văn A", "class" => "CNTT1", "A11" => 8, "A12" => 9, "A2" => 8.5],
+    ["name" => "Trần Thị B",   "class" => "CNTT1", "A11" => 7, "A12" => 6.5, "A2" => 7],
+    ["name" => "Lê Văn C",     "class" => "CNTT2", "A11" => 5, "A12" => 5.5, "A2" => 6],
+    ["name" => "Phạm Thị D",   "class" => "CNTT2", "A11" => 9, "A12" => 8.5, "A2" => 9.5],
+    ["name" => "Hoàng Văn E",  "class" => "CNTT3", "A11" => 4, "A12" => 3.5, "A2" => 4]
+];
+?>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập PHP</title>
+</head>
+<body>
+
+    <!-- YÊU CẦU 1 -->
+    <h2>Yêu cầu 1: Danh sách 5 sinh viên</h2>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <tr>
+            <th>Tên</th>
+            <th>Lớp</th>
+            <th>A11 (30%)</th>
+            <th>A12 (30%)</th>
+            <th>A2 (40%)</th>
+            <th>Tổng kết</th>
+            <th>Phân loại</th>
+        </tr>
+        <?php foreach ($sinhVien as $sv): ?>
+            <?php
+                $tongKet = tinhDiem($sv["A11"], $sv["A12"], $sv["A2"]);
+                $loai = phanLoai($tongKet);
+            ?>
+            <tr>
+                <td><?php echo $sv["name"]; ?></td>
+                <td><?php echo $sv["class"]; ?></td>
+                <td><?php echo $sv["A11"]; ?></td>
+                <td><?php echo $sv["A12"]; ?></td>
+                <td><?php echo $sv["A2"]; ?></td>
+                <td><?php echo $tongKet; ?></td>
+                <td><?php echo $loai; ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </table>
+
+    <hr>
+
+    <!-- YÊU CẦU 2 -->
+    <h2>Yêu cầu 2: Nhập thông tin sinh viên</h2>
+    <form method="POST">
+        Tên: <input type="text" name="name"><br><br>
+        Lớp: <input type="text" name="class"><br><br>
+        Điểm A11: <input type="text" name="a11"><br><br>
+        Điểm A12: <input type="text" name="a12"><br><br>
+        Điểm A2: <input type="text" name="a2"><br><br>
+        <button type="submit">Tính điểm</button>
+    </form>
+
+    <?php
+    // Xử lý khi người dùng bấm nút "Tính điểm"
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $name = $_POST["name"];
+        $class = $_POST["class"];
+        $a11 = $_POST["a11"];
+        $a12 = $_POST["a12"];
+        $a2 = $_POST["a2"];
+
+        // Validate dữ liệu (kiểm tra lỗi)
+        if ($name == "" || $class == "") {
+            echo "<p style='color:red;'>Lỗi: Không được để trống tên hoặc lớp!</p>";
+        } elseif (!is_numeric($a11) || !is_numeric($a12) || !is_numeric($a2)) {
+            echo "<p style='color:red;'>Lỗi: Điểm phải là số!</p>";
+        } elseif ($a11 < 0 || $a11 > 10 || $a12 < 0 || $a12 > 10 || $a2 < 0 || $a2 > 10) {
+            echo "<p style='color:red;'>Lỗi: Điểm phải từ 0 đến 10!</p>";
+        } else {
+            // Nếu hợp lệ thì tính điểm và in ra
+            $diemTK = tinhDiem($a11, $a12, $a2);
+            $xepLoai = phanLoai($diemTK);
+
+            echo "<h3>Kết quả:</h3>";
+            echo "Tên sinh viên: $name <br>";
+            echo "Điểm tổng kết: $diemTK <br>";
+            echo "Phân loại: $xepLoai";
+        }
+    }
+    ?>
+
+</body>
+</html>
